@@ -1,0 +1,30 @@
+<%- include("partials/header", { title: "Üzenetek", active: "uzenetek" }) %>
+<h1 class="mb-4">Üzenetek</h1>
+<div class="table-responsive">
+    <table class="table table-striped table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Küldés ideje</th>
+                <th>Név</th>
+                <th>E-mail</th>
+                <th>Tárgy</th>
+                <th>Üzenet</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% if (uzenetek.length === 0) { %>
+                <tr><td colspan="5" class="text-center text-muted">Még nincs üzenet.</td></tr>
+            <% } %>
+            <% uzenetek.forEach(function (u) { %>
+                <tr>
+                    <td class="text-nowrap"><%= u.ido %></td>
+                    <td><%= u.name %></td>
+                    <td><%= u.email %></td>
+                    <td><%= u.subject %></td>
+                    <td><%= u.message %></td>
+                </tr>
+            <% }); %>
+        </tbody>
+    </table>
+</div>
+<%- include("partials/footer") %>

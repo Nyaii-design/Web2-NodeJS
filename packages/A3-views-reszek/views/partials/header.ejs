@@ -1,0 +1,57 @@
+<%
+    const cim = (typeof title !== "undefined") ? title : "Moziműsor";
+    const akt = (typeof active !== "undefined") ? active : "";
+%>
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= cim %> – Moziműsor</title>
+    <!-- Ingyenes, reszponzív téma: Bootswatch "Flatly" (Bootstrap 5) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/flatly/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+<nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
+    <div class="container">
+        <a class="navbar-brand" href="/">Moziműsor</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link <%= akt === 'home' ? 'active' : '' %>" href="/">Főoldal</a></li>
+                <li class="nav-item"><a class="nav-link <%= akt === 'adatbazis' ? 'active' : '' %>" href="/adatbazis">Adatbázis</a></li>
+                <li class="nav-item"><a class="nav-link <%= akt === 'kapcsolat' ? 'active' : '' %>" href="/kapcsolat">Kapcsolat</a></li>
+                <% if (user) { %>
+                    <li class="nav-item"><a class="nav-link <%= akt === 'diagram' ? 'active' : '' %>" href="/diagram">Diagram</a></li>
+                    <li class="nav-item"><a class="nav-link <%= akt === 'uzenetek' ? 'active' : '' %>" href="/uzenetek">Üzenetek</a></li>
+                <% } %>
+                <% if (user && user.role === "admin") { %>
+                    <li class="nav-item"><a class="nav-link <%= akt === 'crud' ? 'active' : '' %>" href="/filmek">CRUD</a></li>
+                <% } %>
+            </ul>
+            <ul class="navbar-nav">
+                <% if (!user) { %>
+                    <li class="nav-item"><a class="nav-link <%= akt === 'login' ? 'active' : '' %>" href="/login">Bejelentkezés</a></li>
+                    <li class="nav-item"><a class="nav-link <%= akt === 'register' ? 'active' : '' %>" href="/register">Regisztráció</a></li>
+                <% } else { %>
+                    <li class="nav-item"><span class="navbar-text me-3"><%= user.username %> (<%= user.role === "admin" ? "admin" : "regisztrált látogató" %>)</span></li>
+                    <li class="nav-item">
+                        <form method="POST" action="/logout" class="d-inline">
+                            <input type="hidden" name="_csrf" value="<%= csrf %>">
+                            <button type="submit" class="btn btn-outline-light btn-sm">Kijelentkezés</button>
+                        </form>
+                    </li>
+                <% } %>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-4 flex-grow-1">
+    <% if (message) { %>
+        <div class="alert alert-success"><%= message %></div>
+    <% } %>
