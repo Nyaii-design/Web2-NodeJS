@@ -1,0 +1,40 @@
+<input type="hidden" name="_csrf" value="<%= csrf %>">
+<div class="mb-3">
+    <label for="filmcim" class="form-label">Cím</label>
+    <input type="text" id="filmcim" name="filmcim" value="<%= film.filmcim %>" class="form-control <%= errors.filmcim ? 'is-invalid' : '' %>">
+    <% if (errors.filmcim) { %><div class="invalid-feedback"><%= errors.filmcim %></div><% } %>
+</div>
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label for="mufaj" class="form-label">Műfaj</label>
+        <input type="text" id="mufaj" name="mufaj" value="<%= film.mufaj %>" class="form-control <%= errors.mufaj ? 'is-invalid' : '' %>">
+        <% if (errors.mufaj) { %><div class="invalid-feedback"><%= errors.mufaj %></div><% } %>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label for="szarmazas" class="form-label">Származás</label>
+        <input type="text" id="szarmazas" name="szarmazas" value="<%= film.szarmazas %>" class="form-control <%= errors.szarmazas ? 'is-invalid' : '' %>">
+        <% if (errors.szarmazas) { %><div class="invalid-feedback"><%= errors.szarmazas %></div><% } %>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <label for="hossz" class="form-label">Hossz (perc)</label>
+        <input type="number" id="hossz" name="hossz" value="<%= film.hossz %>" class="form-control <%= errors.hossz ? 'is-invalid' : '' %>">
+        <% if (errors.hossz) { %><div class="invalid-feedback"><%= errors.hossz %></div><% } %>
+    </div>
+    <div class="col-md-6 mb-3">
+        <label for="szinkron" class="form-label">Nyelv</label>
+        <select id="szinkron" name="szinkron" class="form-select <%= errors.szinkron ? 'is-invalid' : '' %>">
+            <option value="" <%= film.szinkron === "" ? "selected" : "" %>>-</option>
+            <option value="fel" <%= film.szinkron === "fel" ? "selected" : "" %>>feliratos</option>
+            <option value="mb" <%= film.szinkron === "mb" ? "selected" : "" %>>magyarul beszélő</option>
+        </select>
+        <% if (errors.szinkron) { %><div class="invalid-feedback"><%= errors.szinkron %></div><% } %>
+    </div>
+</div>
+<div class="form-check mb-3">
+    <input type="checkbox" id="szines" name="szines" value="1" class="form-check-input" <%= film.szines ? "checked" : "" %>>
+    <label for="szines" class="form-check-label">Színes film</label>
+</div>
+<button type="submit" class="btn btn-primary">Mentés</button>
+<a href="/filmek" class="btn btn-outline-secondary">Mégsem</a>
