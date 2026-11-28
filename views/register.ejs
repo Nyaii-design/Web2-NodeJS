@@ -1,0 +1,26 @@
+<%- include("partials/header", { title: "Regisztráció", active: "register" }) %>
+<h1 class="mb-4">Regisztráció</h1>
+<div class="row">
+    <div class="col-lg-5">
+        <form method="POST" action="/register" novalidate>
+            <input type="hidden" name="_csrf" value="<%= csrf %>">
+            <div class="mb-3">
+                <label for="username" class="form-label">Felhasználónév</label>
+                <input type="text" id="username" name="username" value="<%= old.username || '' %>" class="form-control <%= errors.username ? 'is-invalid' : '' %>">
+                <% if (errors.username) { %><div class="invalid-feedback"><%= errors.username %></div><% } %>
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Jelszó</label>
+                <input type="password" id="password" name="password" class="form-control <%= errors.password ? 'is-invalid' : '' %>">
+                <% if (errors.password) { %><div class="invalid-feedback"><%= errors.password %></div><% } %>
+            </div>
+            <div class="mb-3">
+                <label for="password2" class="form-label">Jelszó újra</label>
+                <input type="password" id="password2" name="password2" class="form-control <%= errors.password2 ? 'is-invalid' : '' %>">
+                <% if (errors.password2) { %><div class="invalid-feedback"><%= errors.password2 %></div><% } %>
+            </div>
+            <button type="submit" class="btn btn-primary">Regisztráció</button>
+        </form>
+    </div>
+</div>
+<%- include("partials/footer") %>
